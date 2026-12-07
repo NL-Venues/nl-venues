@@ -43,7 +43,7 @@ gem 'rails', '~> 8.1.4'
 # when Rails changes (bundle exec gem contents actioncable | grep adapter/redis.rb).
 gem 'redis', '~> 6.1'
 
-gem 'sidekiq', '~> 8.1.7'
+gem 'sidekiq', '~> 8.1.8'
 
 gem 'connection_pool', '~> 3.0.2'
 
