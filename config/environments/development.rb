@@ -2,6 +2,8 @@
 
 require 'active_support/core_ext/integer/time'
 
+require Rails.root.join('config/encryption_defaults')
+
 Rails.application.configure do # rubocop:todo Metrics/BlockLength
   # Settings specified here will take precedence over those in config/application.rb.
 
@@ -98,8 +100,7 @@ Rails.application.configure do # rubocop:todo Metrics/BlockLength
   BetterErrors::Middleware.allow_ip! '0.0.0.0/0' if defined?(BetterErrors)
 
   # Allows unencrypted values to be store in encrypted columns for transitioning
-  config.active_record.encryption.support_unencrypted_data = true
-  config.active_record.encryption.extend_queries = true
+  EncryptionDefaults.apply(config, Rails.application.credentials)
 
   if defined?(FactoryBot)
     config.to_prepare do
