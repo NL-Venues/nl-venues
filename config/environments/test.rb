@@ -7,6 +7,8 @@ require 'active_support/core_ext/integer/time'
 # your test database is "scratch space" for the test suite and is wiped
 # and recreated between test runs. Don't rely on the data there!
 
+require Rails.root.join('config/encryption_defaults')
+
 Rails.application.configure do
   # Settings specified here will take precedence over those in config/application.rb.
 
@@ -64,8 +66,7 @@ Rails.application.configure do
   # config.action_view.annotate_rendered_view_with_filenames = true
 
   # Allows unencrypted values to be store in encrypted columns for transitioning
-  config.active_record.encryption.support_unencrypted_data = true
-  config.active_record.encryption.extend_queries = true
+  EncryptionDefaults.apply(config, Rails.application.credentials)
 
   if defined?(FactoryBot)
     config.to_prepare do
