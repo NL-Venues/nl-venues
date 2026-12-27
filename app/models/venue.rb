@@ -13,6 +13,9 @@ class Venue < ApplicationRecord # rubocop:todo Metrics/ClassLength
   include BetterTogether::TrackedActivity
 
   has_community(class_name: 'VenueCommunity')
+  # Venue communities are plumbing: never listed or managed as communities. The guard can go once the
+  # locked Community Engine version ships the concern.
+  include BetterTogether::BackgroundCommunityOwner if defined?(BetterTogether::BackgroundCommunityOwner)
 
   has_many :venue_buildings,
            -> { order(:primary_flag, :position) }, dependent: :destroy
