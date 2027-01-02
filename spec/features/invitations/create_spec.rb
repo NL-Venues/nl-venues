@@ -21,7 +21,7 @@ RSpec.describe 'creating a platform invitation', type: :feature do
     click_button I18n.t('better_together.platform_invitations.new_invitation')
     within '#newInvitationModal' do
       select 'Platform Invitation', from: 'platform_invitation[type]'
-      select 'Community Facilitator', from: 'platform_invitation[community_role_id]'
+      select 'Community Member', from: 'platform_invitation[community_role_id]'
       select 'Platform Manager', from: 'platform_invitation[platform_role_id]'
       fill_in 'platform_invitation[invitee_email]', with: invitee_email
       click_button 'Invite'
